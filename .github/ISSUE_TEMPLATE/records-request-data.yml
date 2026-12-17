@@ -1,0 +1,20 @@
+name: Records-request data
+description: Share inspection records you obtained through a public records request.
+labels: [source, records-request]
+body:
+  - type: input
+    id: agency
+    attributes:
+      label: Agency
+    validations: { required: true }
+  - type: input
+    id: request
+    attributes:
+      label: Request details
+      description: Date filed, tracking number, or a link (e.g. MuckRock).
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Drag the agency's files here, in whatever format they came. Do not include anyone's personal contact details.
+    validations: { required: true }

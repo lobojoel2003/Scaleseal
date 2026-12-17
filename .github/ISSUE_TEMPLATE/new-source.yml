@@ -1,0 +1,21 @@
+name: New source
+description: Suggest a state, county or city whose inspection results Scaleseal should collect.
+labels: [source]
+body:
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction and agency
+      placeholder: Example County, ST — Weights and Measures Division
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes:
+      label: Where the results are published
+      description: An open-data dataset, a search tool, press releases, PDFs...
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: What the records contain
+      description: Inspection types, date range, update frequency, format.

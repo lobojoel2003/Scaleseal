@@ -1,0 +1,21 @@
+name: Bug report
+description: Something in the pipeline or the web app does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in the site footer, at /healthz, or by `scaleseal version`.
+      placeholder: v1.0.0 · build 12 · abc1234
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      render: text

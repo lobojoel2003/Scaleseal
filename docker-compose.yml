@@ -1,0 +1,56 @@
+# Local stack: PostGIS + schema migration + web app.
+#
+#   docker compose up -d                         # start; web on http://localhost:8000
+#   docker compose run --rm pipeline demo        # load the fictional demo dataset
+#   docker compose run --rm pipeline fetch nc-ncda-price-scanning
+#   docker compose run --rm -v "$PWD/data:/data" pipeline import /data/response.csv --title "..."
+
+x-database-url: &database-url
+  SCALESEAL_DATABASE_URL: postgresql://scaleseal:scaleseal@db:5432/scaleseal
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: scaleseal
+      POSTGRES_PASSWORD: scaleseal
+      POSTGRES_DB: scaleseal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scaleseal -d scaleseal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    image: ghcr.io/lobojoel2003/scaleseal-pipeline:${SCALESEAL_TAG:-latest}
+    build: { context: ., target: pipeline }
+    command: ["migrate"]
+    environment: *database-url
+    depends_on:
+      db: { condition: service_healthy }
+
+  pipeline:
+    image: ghcr.io/lobojoel2003/scaleseal-pipeline:${SCALESEAL_TAG:-latest}
+    build: { context: ., target: pipeline }
+    profiles: ["tools"]
+    environment: *database-url
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    image: ghcr.io/lobojoel2003/scaleseal-web:${SCALESEAL_TAG:-latest}
+    build: { context: ., target: web }
+    ports:
+      - "${SCALESEAL_PORT:-8000}:8000"
+    environment:
+      <<: *database-url
+      SCALESEAL_BASE_URL: ${SCALESEAL_BASE_URL:-http://localhost:8000}
+      SCALESEAL_TILE_URL: ${SCALESEAL_TILE_URL-https://tile.openstreetmap.org/{z}/{x}/{y}.png}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
