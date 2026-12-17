@@ -1,0 +1,25 @@
+target-version = "py311"
+line-length = 120
+extend-exclude = ["web/src/scaleseal_web/static/vendor"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PIE", "RUF", "S"]
+ignore = [
+  "E501",    # the formatter wraps code; long strings and URLs are fine
+  "S101",    # assert is fine in tests and for type narrowing
+  "S105",    # "pass" is an inspection result, not a password
+  "S311",    # random is only used for the fictional demo dataset
+  "S608",    # SQL is built from fixed fragments, never from input
+  "RUF001",  # en dashes and section signs appear in legal citations
+  "RUF012",
+  "B008",    # FastAPI dependency defaults
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S", "B017"]
+
+[lint.isort]
+known-first-party = ["scaleseal_pipeline", "scaleseal_web"]
+
+[format]
+quote-style = "double"

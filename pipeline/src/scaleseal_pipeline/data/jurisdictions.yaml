@@ -1,0 +1,452 @@
+# Scaleseal jurisdiction directory.
+#
+# One entry per agency that inspects scales, fuel pumps or price scanners.
+# The complaint button and the records-request generator read from here, so
+# every contact field must come from the agency's own website. Leave a field
+# out rather than guess, and set last_verified (YYYY-MM-DD) when you check an
+# entry. Entries without last_verified are shown with an "unverified" note.
+#
+# Fields: code, name, level (state|county|city), state, county, agency,
+# division, website, complaint_url, complaint_email, complaint_phone,
+# records_url, records_email, records_law_name, records_law_citation,
+# price_check_threshold (fraction, e.g. 0.02), last_verified, notes.
+jurisdictions:
+- code: AL
+  name: Alabama
+  level: state
+  state: AL
+  agency: Alabama Department of Agriculture and Industries
+  division: Weights and Measures
+  records_law_name: Alabama Open Records Act
+  records_law_citation: Ala. Code § 36-12-40
+- code: AK
+  name: Alaska
+  level: state
+  state: AK
+  agency: Alaska Department of Transportation and Public Facilities
+  division: Measurement Standards and Commercial Vehicle Compliance
+  records_law_name: Alaska Public Records Act
+  records_law_citation: AS 40.25.110–40.25.220
+- code: AZ
+  name: Arizona
+  level: state
+  state: AZ
+  agency: Arizona Department of Agriculture
+  division: Weights and Measures Services Division
+  website: https://azda.gov
+  records_law_name: Arizona Public Records Law
+  records_law_citation: A.R.S. § 39-121 et seq.
+- code: AR
+  name: Arkansas
+  level: state
+  state: AR
+  agency: Arkansas Department of Agriculture
+  division: Bureau of Standards
+  records_law_name: Arkansas Freedom of Information Act
+  records_law_citation: Ark. Code Ann. § 25-19-101 et seq.
+- code: CA
+  name: California
+  level: state
+  state: CA
+  agency: California Department of Food and Agriculture
+  division: Division of Measurement Standards (with county sealers)
+  website: https://www.cdfa.ca.gov/dms/
+  records_law_name: California Public Records Act
+  records_law_citation: Cal. Gov. Code § 7920.000 et seq.
+- code: CO
+  name: Colorado
+  level: state
+  state: CO
+  agency: Colorado Department of Agriculture
+  division: Inspection and Consumer Services Division
+  website: https://ag.colorado.gov
+  records_law_name: Colorado Open Records Act
+  records_law_citation: C.R.S. § 24-72-201 et seq.
+- code: CT
+  name: Connecticut
+  level: state
+  state: CT
+  agency: Connecticut Department of Consumer Protection
+  division: Weights and Measures
+  records_law_name: Connecticut Freedom of Information Act
+  records_law_citation: Conn. Gen. Stat. § 1-200 et seq.
+- code: DE
+  name: Delaware
+  level: state
+  state: DE
+  agency: Delaware Department of Agriculture
+  division: Weights and Measures
+  records_law_name: Delaware Freedom of Information Act
+  records_law_citation: 29 Del. C. § 10001 et seq.
+- code: DC
+  name: District of Columbia
+  level: state
+  state: DC
+  agency: D.C. Department of Licensing and Consumer Protection
+  division: Weights and Measures
+  records_law_name: D.C. Freedom of Information Act
+  records_law_citation: D.C. Code § 2-531 et seq.
+- code: FL
+  name: Florida
+  level: state
+  state: FL
+  agency: Florida Department of Agriculture and Consumer Services
+  division: Division of Consumer Services, Bureau of Standards
+  website: https://www.fdacs.gov
+  records_law_name: Florida Public Records Law
+  records_law_citation: Fla. Stat. ch. 119
+- code: GA
+  name: Georgia
+  level: state
+  state: GA
+  agency: Georgia Department of Agriculture
+  division: Fuel and Measures Division
+  website: https://agr.georgia.gov
+  records_law_name: Georgia Open Records Act
+  records_law_citation: O.C.G.A. § 50-18-70 et seq.
+- code: HI
+  name: Hawaii
+  level: state
+  state: HI
+  agency: Hawaii Department of Agriculture
+  division: Measurement Standards Branch
+  records_law_name: Uniform Information Practices Act (Modified)
+  records_law_citation: HRS ch. 92F
+- code: ID
+  name: Idaho
+  level: state
+  state: ID
+  agency: Idaho State Department of Agriculture
+  division: Weights and Measures
+  records_law_name: Idaho Public Records Act
+  records_law_citation: Idaho Code § 74-101 et seq.
+- code: IL
+  name: Illinois
+  level: state
+  state: IL
+  agency: Illinois Department of Agriculture
+  division: Bureau of Weights and Measures
+  website: https://agr.illinois.gov
+  records_law_name: Illinois Freedom of Information Act
+  records_law_citation: 5 ILCS 140
+- code: IN
+  name: Indiana
+  level: state
+  state: IN
+  agency: Indiana Department of Health
+  division: Weights and Measures Program
+  records_law_name: Indiana Access to Public Records Act
+  records_law_citation: Ind. Code § 5-14-3
+- code: IA
+  name: Iowa
+  level: state
+  state: IA
+  agency: Iowa Department of Agriculture and Land Stewardship
+  division: Weights and Measures Bureau
+  records_law_name: Iowa Open Records Law
+  records_law_citation: Iowa Code ch. 22
+- code: KS
+  name: Kansas
+  level: state
+  state: KS
+  agency: Kansas Department of Agriculture
+  division: Weights and Measures Program
+  records_law_name: Kansas Open Records Act
+  records_law_citation: K.S.A. 45-215 et seq.
+- code: KY
+  name: Kentucky
+  level: state
+  state: KY
+  agency: Kentucky Department of Agriculture
+  division: Division of Regulation and Inspection
+  records_law_name: Kentucky Open Records Act
+  records_law_citation: KRS 61.870–61.884
+- code: LA
+  name: Louisiana
+  level: state
+  state: LA
+  agency: Louisiana Department of Agriculture and Forestry
+  division: Weights and Measures
+  records_law_name: Louisiana Public Records Law
+  records_law_citation: La. R.S. 44:1 et seq.
+- code: ME
+  name: Maine
+  level: state
+  state: ME
+  agency: Maine Department of Agriculture, Conservation and Forestry
+  division: Weights and Measures
+  records_law_name: Maine Freedom of Access Act
+  records_law_citation: 1 M.R.S. § 400 et seq.
+- code: MD
+  name: Maryland
+  level: state
+  state: MD
+  agency: Maryland Department of Agriculture
+  division: Weights and Measures Section
+  website: https://mda.maryland.gov
+  records_law_name: Maryland Public Information Act
+  records_law_citation: Md. Code, Gen. Provis. § 4-101 et seq.
+- code: MA
+  name: Massachusetts
+  level: state
+  state: MA
+  agency: Massachusetts Division of Standards
+  division: Weights and Measures
+  records_law_name: Massachusetts Public Records Law
+  records_law_citation: M.G.L. c. 66, § 10
+- code: MI
+  name: Michigan
+  level: state
+  state: MI
+  agency: Michigan Department of Agriculture and Rural Development
+  division: Weights and Measures Program
+  website: https://www.michigan.gov/mdard
+  records_law_name: Michigan Freedom of Information Act
+  records_law_citation: MCL 15.231 et seq.
+- code: MN
+  name: Minnesota
+  level: state
+  state: MN
+  agency: Minnesota Department of Commerce
+  division: Weights and Measures Division
+  records_law_name: Minnesota Government Data Practices Act
+  records_law_citation: Minn. Stat. ch. 13
+- code: MS
+  name: Mississippi
+  level: state
+  state: MS
+  agency: Mississippi Department of Agriculture and Commerce
+  division: Bureau of Regulatory Services
+  records_law_name: Mississippi Public Records Act of 1983
+  records_law_citation: Miss. Code Ann. § 25-61-1 et seq.
+- code: MO
+  name: Missouri
+  level: state
+  state: MO
+  agency: Missouri Department of Agriculture
+  division: Division of Weights, Measures and Consumer Protection
+  records_law_name: Missouri Sunshine Law
+  records_law_citation: RSMo ch. 610
+- code: MT
+  name: Montana
+  level: state
+  state: MT
+  agency: Montana Department of Labor and Industry
+  division: Weights and Measures Bureau
+  records_law_name: Montana Public Records Act
+  records_law_citation: Mont. Code Ann. § 2-6-1001 et seq.
+- code: NE
+  name: Nebraska
+  level: state
+  state: NE
+  agency: Nebraska Department of Agriculture
+  division: Weights and Measures
+  records_law_name: Nebraska Public Records Statutes
+  records_law_citation: Neb. Rev. Stat. § 84-712 et seq.
+- code: NV
+  name: Nevada
+  level: state
+  state: NV
+  agency: Nevada Department of Agriculture
+  division: Weights and Measures
+  records_law_name: Nevada Public Records Act
+  records_law_citation: NRS ch. 239
+- code: NH
+  name: New Hampshire
+  level: state
+  state: NH
+  agency: New Hampshire Department of Agriculture, Markets and Food
+  division: Division of Weights and Measures
+  records_law_name: Right-to-Know Law
+  records_law_citation: RSA ch. 91-A
+- code: NJ
+  name: New Jersey
+  level: state
+  state: NJ
+  agency: New Jersey Division of Consumer Affairs
+  division: Office of Weights and Measures
+  website: https://www.njconsumeraffairs.gov
+  records_law_name: Open Public Records Act
+  records_law_citation: N.J.S.A. 47:1A-1 et seq.
+- code: NM
+  name: New Mexico
+  level: state
+  state: NM
+  agency: New Mexico Department of Agriculture
+  division: Standards and Consumer Services Division
+  records_law_name: Inspection of Public Records Act
+  records_law_citation: NMSA 1978, § 14-2-1 et seq.
+- code: NY
+  name: New York
+  level: state
+  state: NY
+  agency: New York State Department of Agriculture and Markets
+  division: Bureau of Weights and Measures
+  website: https://agriculture.ny.gov
+  records_law_name: Freedom of Information Law
+  records_law_citation: N.Y. Pub. Off. Law §§ 84–90
+- code: NC
+  name: North Carolina
+  level: state
+  state: NC
+  agency: N.C. Department of Agriculture and Consumer Services
+  division: Standards Division
+  website: https://www.ncagr.gov
+  records_law_name: North Carolina Public Records Act
+  records_law_citation: N.C.G.S. ch. 132
+  price_check_threshold: 0.02
+  notes: Fails a store whose price-check overcharge rate is above 2%; publishes quarterly releases naming fined stores.
+- code: ND
+  name: North Dakota
+  level: state
+  state: ND
+  agency: North Dakota Public Service Commission
+  division: Weights and Measures
+  records_law_name: North Dakota Open Records Law
+  records_law_citation: N.D.C.C. § 44-04-18
+- code: OH
+  name: Ohio
+  level: state
+  state: OH
+  agency: Ohio Department of Agriculture
+  division: Division of Weights and Measures
+  website: https://agri.ohio.gov
+  records_law_name: Ohio Public Records Act
+  records_law_citation: Ohio Rev. Code § 149.43
+- code: OK
+  name: Oklahoma
+  level: state
+  state: OK
+  agency: Oklahoma Department of Agriculture, Food and Forestry
+  division: Consumer Protection Services
+  records_law_name: Oklahoma Open Records Act
+  records_law_citation: 51 O.S. § 24A.1 et seq.
+- code: OR
+  name: Oregon
+  level: state
+  state: OR
+  agency: Oregon Department of Agriculture
+  division: Weights and Measures Program
+  website: https://www.oregon.gov/oda
+  records_law_name: Oregon Public Records Law
+  records_law_citation: ORS 192.311 et seq.
+- code: PA
+  name: Pennsylvania
+  level: state
+  state: PA
+  agency: Pennsylvania Department of Agriculture
+  division: Bureau of Ride and Measurement Standards
+  website: https://www.agriculture.pa.gov
+  records_law_name: Right-to-Know Law
+  records_law_citation: 65 P.S. § 67.101 et seq.
+- code: RI
+  name: Rhode Island
+  level: state
+  state: RI
+  agency: Rhode Island Department of Labor and Training
+  division: Weights and Measures
+  records_law_name: Access to Public Records Act
+  records_law_citation: R.I. Gen. Laws § 38-2-1 et seq.
+- code: SC
+  name: South Carolina
+  level: state
+  state: SC
+  agency: South Carolina Department of Agriculture
+  division: Consumer Protection
+  records_law_name: South Carolina Freedom of Information Act
+  records_law_citation: S.C. Code Ann. § 30-4-10 et seq.
+- code: SD
+  name: South Dakota
+  level: state
+  state: SD
+  agency: South Dakota Department of Public Safety
+  division: Office of Weights and Measures
+  records_law_name: South Dakota Public Records Law
+  records_law_citation: SDCL ch. 1-27
+- code: TN
+  name: Tennessee
+  level: state
+  state: TN
+  agency: Tennessee Department of Agriculture
+  division: Weights and Measures
+  records_law_name: Tennessee Public Records Act
+  records_law_citation: Tenn. Code Ann. § 10-7-503
+- code: TX
+  name: Texas
+  level: state
+  state: TX
+  agency: Texas Department of Agriculture
+  division: Weights and Measures
+  website: https://www.texasagriculture.gov
+  records_law_name: Texas Public Information Act
+  records_law_citation: Tex. Gov't Code ch. 552
+- code: UT
+  name: Utah
+  level: state
+  state: UT
+  agency: Utah Department of Agriculture and Food
+  division: Weights and Measures
+  records_law_name: Government Records Access and Management Act
+  records_law_citation: Utah Code § 63G-2-101 et seq.
+- code: VT
+  name: Vermont
+  level: state
+  state: VT
+  agency: Vermont Agency of Agriculture, Food and Markets
+  division: Weights and Measures
+  records_law_name: Vermont Public Records Act
+  records_law_citation: 1 V.S.A. § 315 et seq.
+- code: VA
+  name: Virginia
+  level: state
+  state: VA
+  agency: Virginia Department of Agriculture and Consumer Services
+  division: Office of Weights and Measures
+  website: https://www.vdacs.virginia.gov
+  records_law_name: Virginia Freedom of Information Act
+  records_law_citation: Va. Code § 2.2-3700 et seq.
+- code: WA
+  name: Washington
+  level: state
+  state: WA
+  agency: Washington State Department of Agriculture
+  division: Weights and Measures Program
+  website: https://agr.wa.gov
+  records_law_name: Washington Public Records Act
+  records_law_citation: RCW 42.56
+- code: WV
+  name: West Virginia
+  level: state
+  state: WV
+  agency: West Virginia Division of Labor
+  division: Weights and Measures
+  records_law_name: West Virginia Freedom of Information Act
+  records_law_citation: W. Va. Code § 29B-1-1 et seq.
+- code: WI
+  name: Wisconsin
+  level: state
+  state: WI
+  agency: Wisconsin Department of Agriculture, Trade and Consumer Protection
+  division: Bureau of Weights and Measures
+  website: https://datcp.wi.gov
+  records_law_name: Wisconsin Public Records Law
+  records_law_citation: Wis. Stat. §§ 19.31–19.39
+- code: WY
+  name: Wyoming
+  level: state
+  state: WY
+  agency: Wyoming Department of Agriculture
+  division: Consumer Health Services
+  records_law_name: Wyoming Public Records Act
+  records_law_citation: Wyo. Stat. § 16-4-201 et seq.
+- code: PA-ALLEGHENY
+  name: Allegheny County, Pennsylvania
+  level: county
+  state: PA
+  county: Allegheny
+  agency: Allegheny County
+  division: Weights and Measures
+  website: https://www.alleghenycounty.us
+  records_law_name: Right-to-Know Law
+  records_law_citation: 65 P.S. § 67.101 et seq.
+  notes: County weights-and-measures program; handles complaints for stores in Allegheny County.

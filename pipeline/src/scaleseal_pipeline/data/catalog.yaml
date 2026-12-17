@@ -1,0 +1,33 @@
+# Scaleseal source catalog.
+#
+# Each entry is one publisher Scaleseal can fetch on its own. `adapter` names
+# a registered adapter (see `scaleseal sources`); `options` are passed to it.
+# Table-shaped sources (CKAN, Socrata, a CSV at a URL) need no code: add an
+# entry with a `mapping` (see docs/adapters.md).
+#
+# status:
+#   verified    the weekly source-health workflow parsed records from it
+#   unverified  configured from the publisher's documentation; health check pending
+sources:
+  - key: nc-ncda-price-scanning
+    adapter: nc-ncda-price-scanning
+    jurisdiction: NC
+    title: North Carolina NCDA&CS quarterly price-scanning penalty releases
+    homepage: https://www.ncagr.gov/news/press-releases
+    status: unverified
+    options: {}
+
+  - key: pa-allegheny-wprdc
+    adapter: ckan
+    jurisdiction: PA-ALLEGHENY
+    title: Allegheny County weights and measures inspections (WPRDC)
+    homepage: https://data.wprdc.org
+    status: unverified
+    options:
+      base_url: https://data.wprdc.org
+      query: weights measures
+      title_pattern: "(?i)weights.*measures"
+      mapping:
+        jurisdiction: PA-ALLEGHENY
+        state: PA
+        county: Allegheny

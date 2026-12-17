@@ -1,0 +1,8 @@
+Arizona Department of Agriculture - Weights and Measures
+Inspections, January 1 - June 30 2026 (records request response)
+
+Business Name,Site Address,City,Zip,Insp Date,Device Type,# Tested,# Rejected,Status,Comments,Penalty
+FICTIONAL FUEL STOP #12,100 W Example Rd,Phoenix,85004,1/15/2026,Retail Motor Fuel Dispensers,12,1,Rejected,One meter out of tolerance,
+Fictional Grocer,22 E Sample Ave Ste 4,Tucson,85701,02/03/2026,Computing Scale,4,0,Approved,,
+Fictional Grocer,22 E Sample Ave Ste 4,Tucson,85701,02/03/2026,Price Verification,,,Failed,8 of 100 overcharged,"$500.00"
+,,,,,,,,,,
