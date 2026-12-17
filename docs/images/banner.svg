@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Scaleseal: public records of scale, pump and price scanner inspections">
+  <rect width="1200" height="300" rx="24" fill="#14213d"/>
+  <g opacity="0.07" stroke="#ffffff" stroke-width="1">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200"/>
+  </g>
+  <g transform="translate(70 66) scale(2.6)">
+    <circle cx="32" cy="32" r="31" fill="#1f2f55"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#e0b354" stroke-width="2" stroke-dasharray="2.2 3.2"/>
+    <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M32 19v24M25 44h14M18 23h28M18 23l-5 11M18 23l5 11M46 23l-5 11M46 23l5 11"/>
+    </g>
+    <path d="M11.5 34h13a6.5 6.5 0 0 1-13 0zM39.5 34h13a6.5 6.5 0 0 1-13 0z" fill="#ffffff"/>
+    <circle cx="32" cy="18" r="2.8" fill="#e0b354"/>
+  </g>
+  <text x="290" y="138" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-1.5">Scaleseal</text>
+  <text x="292" y="186" font-size="26" fill="#d5dbe8">Public records of scale, pump and price scanner inspections</text>
+  <text x="292" y="232" font-size="20" fill="#e0b354" font-weight="600">Search a store · see every inspection · follow every claim to its source</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Scaleseal architecture</title>
+  <desc id="d">State and county publications and records-request files flow through one adapter per source into the canonical format, are matched to stores and geocoded, loaded into PostgreSQL with PostGIS, and served by the web app as store pages, a map, complaint and records-request letters, CSV downloads and a JSON API.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f5f5f"/>
+    </marker>
+    <style>
+      .panel { fill: #ffffff; stroke: #e4e2dc; }
+      .box { fill: #f6f5f1; stroke: #d6d2c8; }
+      .brand { fill: #14213d; }
+      .h { font-size: 15px; font-weight: 700; fill: #191919; }
+      .s { font-size: 12.5px; fill: #5f5f5f; }
+      .w { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .ws { font-size: 12.5px; fill: #d5dbe8; }
+      .cap { font-size: 12px; font-weight: 700; fill: #b8862b; letter-spacing: 0.08em; }
+      .flow { stroke: #5f5f5f; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1098" height="468" rx="18" class="panel"/>
+
+  <text x="40" y="48" class="cap">SOURCES</text>
+  <rect x="40" y="64" width="230" height="78" rx="12" class="box"/>
+  <text x="58" y="94" class="h">State press releases</text>
+  <text x="58" y="116" class="s">e.g. NCDA&amp;CS quarterly</text>
+  <text x="58" y="132" class="s">price-scanning penalties</text>
+  <rect x="40" y="158" width="230" height="78" rx="12" class="box"/>
+  <text x="58" y="188" class="h">Open-data portals</text>
+  <text x="58" y="210" class="s">CKAN, Socrata, CSV at a URL</text>
+  <text x="58" y="226" class="s">e.g. Allegheny County (WPRDC)</text>
+  <rect x="40" y="252" width="230" height="78" rx="12" class="box"/>
+  <text x="58" y="282" class="h">Records requests</text>
+  <text x="58" y="304" class="s">agency CSV / Excel responses,</text>
+  <text x="58" y="320" class="s">converted with a column mapping</text>
+
+  <text x="320" y="48" class="cap">PIPELINE · APACHE-2.0</text>
+  <rect x="320" y="64" width="230" height="266" rx="12" class="brand"/>
+  <text x="340" y="96" class="w">One adapter per source</text>
+  <text x="340" y="118" class="ws">discover → fetch → parse</text>
+  <line x1="340" y1="134" x2="530" y2="134" stroke="#2b3c63"/>
+  <text x="340" y="162" class="w">Canonical records</text>
+  <text x="340" y="184" class="ws">inspections and penalties,</text>
+  <text x="340" y="200" class="ws">each with its source link</text>
+  <line x1="340" y1="216" x2="530" y2="216" stroke="#2b3c63"/>
+  <text x="340" y="244" class="w">Match &amp; geocode</text>
+  <text x="340" y="266" class="ws">normalized addresses,</text>
+  <text x="340" y="282" class="ws">U.S. Census geocoder</text>
+  <text x="340" y="314" class="ws">scaleseal fetch | import</text>
+
+  <text x="600" y="48" class="cap">DATABASE</text>
+  <rect x="600" y="122" width="190" height="150" rx="12" class="box"/>
+  <ellipse cx="695" cy="152" rx="58" ry="12" fill="#ffffff" stroke="#b8862b" stroke-width="1.5"/>
+  <path d="M637 152v44c0 7 26 12 58 12s58-5 58-12v-44" fill="none" stroke="#b8862b" stroke-width="1.5"/>
+  <text x="695" y="234" class="h" text-anchor="middle">PostgreSQL</text>
+  <text x="695" y="254" class="s" text-anchor="middle">PostGIS · pg_trgm</text>
+
+  <text x="840" y="48" class="cap">WEB APP · AGPL-3.0</text>
+  <rect x="840" y="64" width="220" height="56" rx="12" class="box"/>
+  <text x="858" y="90" class="h">Store pages</text>
+  <text x="858" y="108" class="s">timeline, plain words, sources</text>
+  <rect x="840" y="130" width="220" height="56" rx="12" class="box"/>
+  <text x="858" y="156" class="h">Map &amp; search</text>
+  <text x="858" y="174" class="s">status by latest price checks</text>
+  <rect x="840" y="196" width="220" height="56" rx="12" class="box"/>
+  <text x="858" y="222" class="h">Complaint helper</text>
+  <text x="858" y="240" class="s">letter to the right office</text>
+  <rect x="840" y="262" width="220" height="56" rx="12" class="box"/>
+  <text x="858" y="288" class="h">Records-request letters</text>
+  <text x="858" y="306" class="s">cites the state's records law</text>
+  <rect x="840" y="328" width="220" height="56" rx="12" class="box"/>
+  <text x="858" y="354" class="h">CSV &amp; JSON API</text>
+  <text x="858" y="372" class="s">/downloads · /api/v1</text>
+
+  <path class="flow" d="M270 103H300V197H318" marker-end="url(#arrow)"/>
+  <path class="flow" d="M270 197H318" marker-end="url(#arrow)"/>
+  <path class="flow" d="M270 291H300V197" />
+  <path class="flow" d="M550 197H598" marker-end="url(#arrow)"/>
+  <path class="flow" d="M790 197H815V92H838" marker-end="url(#arrow)"/>
+  <path class="flow" d="M815 158H838" marker-end="url(#arrow)"/>
+  <path class="flow" d="M815 224H838" marker-end="url(#arrow)"/>
+  <path class="flow" d="M815 197V356H838" marker-end="url(#arrow)"/>
+  <path class="flow" d="M815 290H838" marker-end="url(#arrow)"/>
+
+  <text x="40" y="420" class="s">Every record keeps a link to the document it came from and the SHA-256 of the bytes that were read.</text>
+  <text x="40" y="440" class="s">Records-request data loads through the same canonical format as published data, so both sit side by side in each store's history.</text>
+</svg>
