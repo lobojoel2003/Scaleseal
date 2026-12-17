@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import store_row %}
+{% block title %}{% if query %}“{{ query }}”: {% endif %}Stores · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<h1>Stores</h1>
+<form class="card" action="/search" role="search">
+  <div class="field-row">
+    <div class="field">
+      <label for="q">Store, address, city or ZIP</label>
+      <input id="q" type="search" name="q" value="{{ query }}" placeholder="e.g. Main St Graham">
+    </div>
+    <div class="field">
+      <label for="state">State</label>
+      <select id="state" name="state">
+        <option value="">Any state</option>
+        {% for s in states %}<option value="{{ s }}" {% if s == state %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">Any status</option>
+        {% for key in ['failing', 'mixed', 'passing', 'unknown'] %}<option value="{{ key }}" {% if key == status %}selected{% endif %}>{{ status_meta[key].label }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" type="submit">Search</button>
+    <a class="btn btn-ghost" href="/downloads/stores.csv{% if state or status %}?{% if state %}state={{ state }}{% endif %}{% if state and status %}&amp;{% endif %}{% if status %}status={{ status }}{% endif %}{% endif %}">Download these as CSV</a></div>
+</form>
+
+<section class="card" aria-live="polite">
+  <h2 class="tabular">{{ total|num }} store{{ 's' if total != 1 }}</h2>
+  {% if stores %}
+    {% for store in stores %}{{ store_row(store) }}{% endfor %}
+    {% if pages > 1 %}
+    <nav class="pagination" aria-label="Pages">
+      {% if page > 1 %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&amp;state={{ state }}&amp;status={{ status }}&amp;page={{ page - 1 }}">← Previous</a>{% endif %}
+      <span class="muted tabular">Page {{ page }} of {{ pages }}</span>
+      {% if page < pages %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&amp;state={{ state }}&amp;status={{ status }}&amp;page={{ page + 1 }}">Next →</a>{% endif %}
+    </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty">
+      <p>No stores match{% if query %} “{{ query }}”{% endif %}.</p>
+      <p>The store may be in a state whose records are not loaded yet. <a href="/records-request">Help get them</a>.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

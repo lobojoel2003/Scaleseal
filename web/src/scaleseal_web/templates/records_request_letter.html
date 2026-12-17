@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import office_card %}
+{% block title %}Your records request · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/records-request">Request data</a> › Your request</nav>
+<div class="layout-main">
+  <section class="card">
+    <h1>Your records request</h1>
+    <p class="lede">Check it over and send it to the public records office of <strong>{{ letter.to_name }}</strong>. Many agencies have a records portal or a records officer listed on their website.</p>
+    <div class="field"><label for="subject">Subject</label><input id="subject" type="text" value="{{ letter.subject }}" readonly></div>
+    <div class="field"><label for="letter">Request</label><textarea id="letter" class="letter">{{ letter.body }}</textarea></div>
+    <div class="btn-row">
+      {% if letter.mailto %}<a class="btn btn-primary" href="{{ letter.mailto }}">Open in my email app</a>{% endif %}
+      <button class="btn {{ 'btn-ghost' if letter.mailto else 'btn-primary' }}" type="button" data-copy="#letter">Copy the request</button>
+      {% if office.records_url %}<a class="btn btn-accent" href="{{ office.records_url }}" rel="noopener">Agency records portal</a>
+      {% elif office.website %}<a class="btn btn-ghost" href="{{ office.website }}" rel="noopener">Agency website</a>{% endif %}
+    </div>
+    <p class="copy-status" role="status" data-copy-status></p>
+    <p class="muted">This is a template, not legal advice. Deadlines, fees and exemptions differ by state.</p>
+  </section>
+  <aside>{{ office_card(office, 'Addressed to') }}</aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ static_url('js/copy.js') }}"></script>{% endblock %}

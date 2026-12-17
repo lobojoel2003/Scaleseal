@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ settings.site_name }}: public records of scale, pump and price scanner inspections{% endblock %}</title>
+  <meta name="description" content="{% block description %}Search a store and see every weights-and-measures inspection on record: price checks, fuel pump tests, scale tests and fines, each linked to its source.{% endblock %}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:site_name" content="{{ settings.site_name }}">
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="{{ static_url('img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ static_url('css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="{{ static_url('img/logo.svg') }}" alt="" width="34" height="34">
+        <span>{{ settings.site_name }}<small>Scale, pump &amp; price scanner inspections</small></span>
+      </a>
+      {% block header_search %}
+      <form class="header-search" action="/search" role="search">
+        <label class="visually-hidden" for="header-q">Search stores</label>
+        <input id="header-q" type="search" name="q" placeholder="Store, address, city or ZIP" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      {% endblock %}
+      {% set path = request.url.path %}
+      <nav class="nav" aria-label="Main">
+        <a href="/" {% if path == '/' %}aria-current="page"{% endif %}>Map</a>
+        <a href="/search" {% if path.startswith('/search') %}aria-current="page"{% endif %}>Stores</a>
+        <a href="/jurisdictions" {% if path.startswith('/jurisdictions') %}aria-current="page"{% endif %}>Agencies</a>
+        <a href="/records-request" {% if path.startswith('/records-request') %}aria-current="page"{% endif %}>Request data</a>
+        <a href="/data" {% if path.startswith('/data') %}aria-current="page"{% endif %}>Data &amp; API</a>
+        <a href="/about" {% if path.startswith('/about') %}aria-current="page"{% endif %}>About</a>
+      </nav>
+    </div>
+  </header>
+  {% if has_demo_data %}
+  <div class="demo-banner" role="note">
+    <div class="wrap"><strong>Demo data.</strong> <span>This instance includes a fictional demo dataset: those stores and results are invented. <a href="/about#demo">About the demo data</a></span></div>
+  </div>
+  {% endif %}
+  <main id="main">
+    {% block hero %}{% endblock %}
+    <div class="wrap">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <h3>{{ settings.site_name }}</h3>
+        <p>Public records of scale, fuel pump and price scanner inspections, gathered from what states and counties publish and from public records requests. Every result links to its source; cite the agency.</p>
+        <p class="build" title="{% if build.build_date %}Built {{ build.build_date }}{% endif %}">{{ build.label }}</p>
+      </div>
+      <div>
+        <h3>Use the data</h3>
+        <ul>
+          <li><a href="/data">Downloads (CSV)</a></li>
+          <li><a href="/api/docs">API documentation</a></li>
+          <li><a href="/records-request">Request missing records</a></li>
+          <li><a href="/downloads/template.csv">Canonical CSV template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="/about">About &amp; methods</a></li>
+          <li><a href="{{ settings.source_url }}">Source code (AGPL-3.0)</a></li>
+          <li><a href="{{ settings.source_url }}/issues">Report a data problem</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

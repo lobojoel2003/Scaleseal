@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_chip %}
+{% block title %}About · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<div class="layout-main">
+  <article class="card">
+    <h1>About {{ settings.site_name }}</h1>
+    <p>Weights-and-measures inspectors test store price scanners, fuel pumps and scales. Most results sit in state databases or come out only through public records requests, so shoppers can't see whether their store failed its last price check, and reporters build their own datasets. {{ settings.site_name }} gathers the results states publish, loads records-request data in the same format, and shows each store's history.</p>
+
+    <h2 id="status">How to read a store's status</h2>
+    <ul class="claims">
+      {% for key, meta in status_meta.items() %}<li class="neutral"><span>{{ status_chip(key) }}</span><span>{{ meta.description }}</span></li>{% endfor %}
+    </ul>
+    <p class="mt-1">“Failed” always means the agency's record says the store failed, or that the overcharge rate in the record is above the agency's published limit. North Carolina, for example, fails a store whose overcharge rate is above 2%. {{ settings.site_name }} never grades a store on its own.</p>
+
+    <h2>What the numbers mean</h2>
+    <p><strong>Price check:</strong> an inspector scans a sample of items (often 50 to 300) and compares the register price with the shelf price. The <em>overcharge rate</em> is the share of items that rang up higher than posted. Undercharges are recorded but do not count toward failing in most states.</p>
+    <p><strong>Fuel pump and scale tests:</strong> devices that measure outside the legal tolerance are rejected or “red-tagged” until repaired. A test fails when at least one device is rejected.</p>
+    <p><strong>Dates:</strong> some agencies give only the month of an inspection. Those appear as “March 2026”, never with an invented day.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Coverage depends on what each agency publishes or releases. A store with no records may simply be in a state whose data we don't have yet.</li>
+      <li>Matching the same store across sources uses normalized addresses. Mistakes are possible; every record links to its source so you can check.</li>
+      <li>Inspection results describe a store at one moment. Problems found are often fixed on the spot.</li>
+    </ul>
+
+    <h2 id="demo">Demo data</h2>
+    <p>New installations can load a <strong>fictional</strong> demo dataset so the map and timelines have something to show. Its store names and street addresses are invented; only the city names are real. Demo records are labeled as such everywhere they appear, and a banner shows while any are loaded.</p>
+
+    <h2>Open source</h2>
+    <p>The ingestion pipeline is licensed Apache-2.0 and the web app AGPL-3.0. Source, issues and the adapter guide are on <a href="{{ settings.source_url }}">GitHub</a>. Running version: <code>{{ build.label }}</code>.</p>
+  </article>
+  <aside class="stack">
+    <div class="card">
+      <h2>In the database</h2>
+      <ul class="list tabular">
+        <li><span class="grow">Stores</span><b>{{ stats.stores|num }}</b></li>
+        <li><span class="grow">Inspections</span><b>{{ stats.inspections|num }}</b></li>
+        <li><span class="grow">Fines</span><b>{{ stats.fines|num }}</b></li>
+        <li><span class="grow">Sources</span><b>{{ stats.sources|num }}</b></li>
+        <li><span class="grow">Last load</span><b>{{ stats.last_loaded|date }}</b></li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Found a mistake?</h3>
+      <p class="mb-0"><a href="{{ settings.source_url }}/issues/new?template=data-correction.yml">Report it</a> with a link to the store page. Corrections are made at the source level and logged.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import office_card, failure_item, store_row %}
+{% block title %}{{ office.name }} · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/jurisdictions">Agencies</a> › {{ office.name }}</nav>
+<h1>{{ office.name }}</h1>
+<p class="lede muted">{{ office.agency }}{% if office.division %}, {{ office.division }}{% endif %}{% if office.notes %}. {{ office.notes }}{% endif %}</p>
+<div class="layout-main">
+  <div class="stack">
+    <section class="card">
+      <h2>What we have</h2>
+      {% if coverage %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Records</th><th class="num">Count</th><th class="num">Stores</th><th class="num">Failed</th><th>From</th><th>To</th></tr></thead>
+          <tbody>
+            {% for c in coverage %}
+            <tr>
+              <td>{{ 'Fines' if c.record_type == 'penalty' else type_labels[c.inspection_type] ~ 's' }}</td>
+              <td class="num">{{ c.records|num }}</td><td class="num">{{ c.stores|num }}</td>
+              <td class="num">{{ c.fails|num if c.record_type == 'inspection' else '—' }}</td>
+              <td class="tabular">{{ c.first_date|date }}</td><td class="tabular">{{ c.last_date|date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row mt-1">
+        <a class="btn btn-ghost" href="/downloads/inspections.csv?jurisdiction={{ office.code }}">Download all as CSV</a>
+        <a class="btn btn-ghost" href="/api/v1/inspections?jurisdiction={{ office.code }}">API</a>
+        <a class="btn btn-accent" href="/records-request?jurisdiction={{ office.code }}">Request newer records</a>
+      </div>
+      {% else %}
+      <p>No records from this agency are loaded yet.</p>
+      <a class="btn btn-accent" href="/records-request?jurisdiction={{ office.code }}">Write a records request</a>
+      {% endif %}
+    </section>
+    {% if failures %}
+    <section class="card"><h2>Recent failures</h2><ul class="list">{% for f in failures %}{{ failure_item(f) }}{% endfor %}</ul></section>
+    {% endif %}
+    {% if stores %}
+    <section class="card"><h2>Stores in {{ office.state }}</h2>
+      {% for s in stores %}{{ store_row(s) }}{% endfor %}
+      {% if store_total > stores|length %}<p class="mt-1"><a href="/search?state={{ office.state }}">All {{ store_total|num }} stores in {{ office.state }} →</a></p>{% endif %}
+    </section>
+    {% endif %}
+  </div>
+  <aside>{{ office_card(office, 'Contact') }}</aside>
+</div>
+{% endblock %}

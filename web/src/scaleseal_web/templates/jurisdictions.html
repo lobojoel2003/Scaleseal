@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Agencies · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<h1>Agencies</h1>
+<p class="lede muted">Every state weights-and-measures program, and the county programs we know of. Those with records loaded come first.</p>
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Jurisdiction</th><th>Agency</th><th class="num">Records</th><th class="num">Stores</th><th>Data through</th><th></th></tr></thead>
+      <tbody>
+        {% for j in jurisdictions %}
+        <tr>
+          <td><a href="/jurisdictions/{{ j.code }}">{{ j.name }}</a>{% if j.level != 'state' %} <span class="tag">{{ j.level }}</span>{% endif %}</td>
+          <td>{{ j.agency }}{% if j.division %}<br><span class="muted">{{ j.division }}</span>{% endif %}</td>
+          <td class="num">{{ j.records|num }}</td>
+          <td class="num">{{ j.stores|num }}</td>
+          <td class="tabular">{{ j.last_date|date if j.last_date else '—' }}</td>
+          <td><a href="/records-request?jurisdiction={{ j.code }}">{{ 'Request newer data' if j.records else 'Request data' }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

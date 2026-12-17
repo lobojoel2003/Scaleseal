@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "_macros.html" import failure_item, status_chip %}
+{% block header_search %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ static_url('vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block hero %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Did your store pass its last price check?</h1>
+    <p class="sub">Inspectors test store scanners, fuel pumps and scales. {{ settings.site_name }} gathers the results states and counties publish, and the ones people pry loose with records requests, into one history per store.</p>
+    <form class="hero-search" action="/search" role="search">
+      <label class="visually-hidden" for="q">Search stores</label>
+      <input id="q" type="search" name="q" placeholder="Search a store, street, city or ZIP code" autocomplete="off" autofocus>
+      <button class="btn btn-accent" type="submit">Search</button>
+    </form>
+    <p class="examples">Try <a href="/search?status=failing">stores failing now</a>, <a href="/search?q=raleigh">Raleigh</a> or <a href="/jurisdictions">browse by agency</a>.</p>
+
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<section class="kpis" aria-label="Totals">
+  <div class="kpi">
+    <div class="label">Stores tracked</div>
+    <div class="value">{{ stats.stores|compact }}</div>
+    <div class="note">in {{ stats.jurisdictions }} jurisdiction{{ 's' if stats.jurisdictions != 1 }}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Price checks on record</div>
+    <div class="value">{{ stats.price_checks|compact }}</div>
+    <div class="note">{% if stats.price_checks %}{{ (stats.price_fails / stats.price_checks)|pct }} failed{% else %}none loaded yet{% endif %}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Stores failing their latest check</div>
+    <div class="value">{{ stats.failing_stores|compact }}</div>
+    <div class="note"><a href="/search?status=failing">See the list</a></div>
+  </div>
+  <div class="kpi">
+    <div class="label">Fines on record</div>
+    <div class="value">{{ stats.fines_total|money }}</div>
+    <div class="note">{{ stats.fines|num }} penalt{{ 'y' if stats.fines == 1 else 'ies' }}</div>
+  </div>
+</section>
+
+<section class="card map-card" aria-labelledby="map-title">
+  <div class="map-toolbar">
+    <h2 id="map-title">Every store on record</h2>
+    <div class="chips" role="group" aria-label="Filter the map by status">
+      <button class="chip-btn" type="button" data-status="" aria-pressed="true">All</button>
+      {% for key in ['failing', 'mixed', 'passing', 'unknown'] %}
+      <button class="chip-btn" type="button" data-status="{{ key }}" aria-pressed="false"><span class="dot {{ key }}" aria-hidden="true"></span>{{ status_meta[key].label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div id="map" class="map" role="region" aria-label="Map of stores; use the store list for a keyboard-friendly view"
+       data-map
+       data-geojson="/api/v1/map.geojson"
+       data-states="{{ static_url('vendor/us-atlas/states-10m.json') }}"
+       data-tiles="{{ settings.tile_url }}"
+       data-attribution="{{ settings.tile_attribution }}"></div>
+  <div class="map-legend" aria-label="Legend">
+    {% for key in ['failing', 'mixed', 'passing', 'unknown'] %}
+    <span>{{ status_chip(key) }} <span class="visually-hidden">{{ status_meta[key].description }}</span></span>
+    {% endfor %}
+    <span>Status is based on each store's most recent price checks. <a href="/about#status">How status works</a></span>
+  </div>
+</section>
+
+<div class="grid-2 mt-1">
+  <section class="card" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent failed inspections</h2>
+    <p class="lede">The newest failures in the data, across every source.</p>
+    {% if failures %}
+    <ul class="list">{% for f in failures %}{{ failure_item(f) }}{% endfor %}</ul>
+    {% else %}<p class="empty">No failed inspections loaded yet.</p>{% endif %}
+  </section>
+  <section class="card" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Where the data comes from</h2>
+    <p class="lede">Agencies with records loaded. Missing yours? <a href="/records-request">Ask for the records</a>.</p>
+    {% if jurisdictions %}
+    <ul class="list">
+      {% for j in jurisdictions %}
+      <li>
+        <div class="grow"><a href="/jurisdictions/{{ j.code }}">{{ j.name }}</a>
+          <div class="meta tabular">{{ j.records|num }} records · {{ j.stores|num }} stores · {{ j.first_date|date }} to {{ j.last_date|date }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty">No data loaded yet. Run <code>scaleseal fetch</code> or <code>scaleseal import</code>.</p>{% endif %}
+  </section>
+</div>
+
+<section class="mt-2" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <div class="steps">
+    <div><h3>Gather</h3><p class="muted">One adapter per state or county reads what the agency publishes: press releases, open-data tables, search tools. Records-request responses load in the same format.</p></div>
+    <div><h3>Match</h3><p class="muted">Addresses are normalized so the same store lines up across sources and years. Coordinates come from the source or the U.S. Census geocoder.</p></div>
+    <div><h3>Show the record</h3><p class="muted">Each store gets a timeline and a summary in plain words. Every sentence links to the records behind it, and every record links to its source.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ static_url('vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ static_url('vendor/topojson/topojson-client.min.js') }}"></script>
+<script src="{{ static_url('js/map.js') }}"></script>
+{% endblock %}

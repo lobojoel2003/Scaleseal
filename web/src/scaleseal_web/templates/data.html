@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Data & API · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<h1>Data &amp; API</h1>
+<p class="lede muted">Everything on this site is downloadable. Records are public records published by the agencies; please cite the agency and link the source document, which every record carries in <code>source_url</code>.</p>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Downloads</h2>
+    <ul class="list">
+      <li><div class="grow"><a href="/downloads/inspections.csv">All inspections and fines</a> <span class="meta">CSV · {{ (stats.inspections + stats.fines)|num }} rows</span></div></li>
+      <li><div class="grow"><a href="/downloads/inspections.csv?type=price_verification&amp;result=fail">Failed price checks only</a> <span class="meta">CSV</span></div></li>
+      <li><div class="grow"><a href="/downloads/inspections.csv?record_type=penalty">Fines only</a> <span class="meta">CSV</span></div></li>
+      <li><div class="grow"><a href="/downloads/stores.csv">Stores with current status</a> <span class="meta">CSV · {{ stats.stores|num }} rows</span></div></li>
+      <li><div class="grow"><a href="/downloads/jurisdictions.csv">Agency directory</a> <span class="meta">CSV</span></div></li>
+      <li><div class="grow"><a href="/downloads/template.csv">Canonical CSV template</a> <span class="meta">for records-request data</span></div></li>
+    </ul>
+    {% if jurisdictions %}
+    <h3 class="mt-1">By agency</h3>
+    <ul class="list">
+      {% for j in jurisdictions %}<li><div class="grow"><a href="/downloads/inspections.csv?jurisdiction={{ j.code }}">{{ j.name }}</a> <span class="meta tabular">{{ j.records|num }} rows</span></div></li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p class="muted mt-1">Filters: <code>jurisdiction</code>, <code>state</code>, <code>type</code>, <code>result</code>, <code>record_type</code>, <code>since</code>, <code>until</code> (YYYY-MM-DD).</p>
+  </section>
+  <section class="card">
+    <h2>API</h2>
+    <p>JSON, no key needed. Interactive documentation: <a href="/api/docs">/api/docs</a>; OpenAPI schema: <a href="/api/openapi.json">/api/openapi.json</a>.</p>
+<pre>GET /api/v1/stores?q=main+st&amp;state=NC&amp;status=failing
+GET /api/v1/stores/{id}            # with plain-words summary
+GET /api/v1/stores/{id}/inspections
+GET /api/v1/inspections?jurisdiction=NC&amp;type=price_verification&amp;since=2026-01-01
+GET /api/v1/map.geojson?bbox=-84.3,33.8,-75.4,36.6
+GET /api/v1/jurisdictions
+GET /api/v1/sources
+GET /api/v1/meta</pre>
+    <p class="muted">Lists page with <code>next</code> links. <code>/api/v1/inspections</code> pages by id (<code>after_id</code>), so a full sync is stable while new data loads.</p>
+  </section>
+</div>
+
+<section class="card mt-1">
+  <h2>Sources loaded</h2>
+  <p class="lede">Every document behind the data, with the SHA-256 of the exact bytes we read.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>Kind</th><th>Agency</th><th class="num">Records</th><th>Retrieved</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        {% for s in sources %}
+        <tr>
+          <td>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</td>
+          <td>{{ {'published': 'Published', 'records_request': 'Records request', 'demo': 'Fictional demo'}[s.kind] }}</td>
+          <td>{{ s.jurisdiction_code or 'Several' }}</td>
+          <td class="num">{{ s.records|num }}</td>
+          <td class="tabular">{{ s.retrieved_at|date }}</td>
+          <td><code title="{{ s.content_sha256 }}">{{ s.content_sha256[:12] }}…</code></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">No sources loaded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

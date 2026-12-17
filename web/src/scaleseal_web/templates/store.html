@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_chip, result_chip, address, office_card, store_row %}
+{% block title %}{{ store.name }}, {{ store.city or store.state }} · {{ settings.site_name }}{% endblock %}
+{% block description %}{{ headline }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ static_url('vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/search?state={{ store.state }}">{{ store.state }}</a>
+  {% if store.city %} › <a href="/search?q={{ store.city|urlencode }}&amp;state={{ store.state }}">{{ store.city }}</a>{% endif %}
+  › {{ store.name }}
+</nav>
+
+<header class="store-head">
+  <div>
+    <h1>{{ store.name }}</h1>
+    <p class="address">{{ address(store) }}</p>
+    <div class="tags">
+      {{ status_chip(store.status, big=True) }}
+      {% if store.chain %}<span class="tag">Chain: {{ store.chain }}</span>{% endif %}
+      {% if store.county %}<span class="tag">{{ store.county }} County</span>{% endif %}
+      <span class="tag tabular">{{ records|length }} record{{ 's' if records|length != 1 }}</span>
+    </div>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/stores/{{ store.id }}/report">Report a problem at this store</a>
+    <a class="btn btn-ghost" href="/downloads/stores/{{ store.id }}.csv">CSV</a>
+    <a class="btn btn-ghost" href="/api/v1/stores/{{ store.id }}">JSON</a>
+  </div>
+</header>
+
+<div class="layout-main">
+  <div class="stack">
+    <section class="card" aria-labelledby="plain-title">
+      <h2 id="plain-title">In plain words</h2>
+      <p class="lede">Each sentence links to the numbered records below it rests on.</p>
+      {% if claims %}
+      <ul class="claims">
+        {% for claim in claims %}
+        <li class="{{ claim.tone }}">
+          <span class="icon" aria-hidden="true">{% if claim.tone == 'bad' %}✕{% elif claim.tone == 'good' %}✓{% else %}•{% endif %}</span>
+          <span>{{ claim.text }}
+            <span class="refs">{% for ref in claim.refs %}<a href="#r{{ ref }}" aria-label="Record {{ numbers[ref] }}">[{{ numbers[ref] }}]</a>{% endfor %}</span>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No inspection records for this store yet.</p>
+      {% endif %}
+    </section>
+
+    {% if chart.checks %}
+    <section class="card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Overcharge rate at each price check</h2>
+      <p class="lede">Share of items scanned that rang up higher than the posted price.{% if chart.threshold %} The agency fails a store above {{ chart.threshold|pct }}.{% endif %}</p>
+      <div class="chart" id="price-chart" data-chart>
+        <noscript><p>The chart needs JavaScript; the same numbers are in the table and the timeline.</p></noscript>
+      </div>
+      <div class="chart-legend" aria-hidden="true">
+        <span><span class="swatch fail"></span>Failed</span>
+        <span><span class="swatch pass"></span>Passed</span>
+        {% if chart.threshold %}<span><span class="swatch limit"></span>Limit ({{ chart.threshold|pct }})</span>{% endif %}
+      </div>
+      <details>
+        <summary>Show as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Record</th><th>Date</th><th class="num">Items checked</th><th class="num">Overcharges</th><th class="num">Rate</th><th>Result</th></tr></thead>
+            <tbody>
+              {% for c in chart.checks|reverse %}
+              <tr><td><a href="#r{{ c.id }}">[{{ c.n }}]</a></td><td>{{ c.date }}</td><td class="num">{{ c['items'] }}</td><td class="num">{{ c.over }}</td><td class="num">{{ c.rate|pct }}</td><td>{{ result_meta[c.result].label }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <script type="application/json" id="chart-data">{{ chart|tojson }}</script>
+    </section>
+    {% endif %}
+
+    <section class="card" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Every record, newest first</h2>
+      <p class="lede">Numbers match the references above. Each record links to the document it came from.</p>
+      {% for year, items in years.items() %}
+      <h3 class="timeline-year">{{ year }}</h3>
+      {% for r in items %}
+      <article class="event" id="r{{ r.id }}">
+        <div class="num">[{{ numbers[r.id] }}]</div>
+        <div>
+          <div class="top">
+            <span class="when">{{ r.inspection_date|date(r.date_precision) }}</span>
+            {% if r.record_type == 'penalty' %}
+              <span class="kind">Fine</span><span class="fine tabular">{{ r.penalty_amount|money }}</span>
+            {% else %}
+              <span class="kind">{{ r.inspection_type|type_label }}{% if r.inspection_stage %} · {{ r.inspection_stage|stage_label }}{% endif %}</span>
+              {{ result_chip(r.result) }}
+            {% endif %}
+          </div>
+          {% if r.record_type == 'inspection' %}
+          <div class="metrics tabular">
+            {% if r.items_checked is not none %}<span><b>{{ r.items_checked|num }}</b> items checked</span>{% endif %}
+            {% if r.overcharges is not none %}<span><b>{{ r.overcharges|num }}</b> overcharged{% if r.items_checked %} ({{ r|overcharge_rate|pct }}){% endif %}</span>{% endif %}
+            {% if r.undercharges is not none %}<span><b>{{ r.undercharges|num }}</b> undercharged</span>{% endif %}
+            {% if r.devices_tested is not none %}<span><b>{{ r.devices_tested|num }}</b> devices tested</span>{% endif %}
+            {% if r.devices_rejected is not none %}<span><b>{{ r.devices_rejected|num }}</b> rejected</span>{% endif %}
+            {% if r.seal_status %}<span>Seal: {{ r.seal_status }}</span>{% endif %}
+          </div>
+          {% endif %}
+          {% if r.notes %}<blockquote>{{ r.notes }}</blockquote>{% endif %}
+          <div class="src">
+            {{ r.agency }} ·
+            {% if r.source_url %}<a href="{{ r.source_url }}" rel="noopener">{{ r.source_title }}</a>{% else %}{{ r.source_title }}{% endif %}
+            {% if r.source_kind == 'records_request' %} · obtained by public records request{% elif r.source_kind == 'demo' %} · fictional demo record{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      {% endfor %}
+    </section>
+  </div>
+
+  <aside class="stack" aria-label="Location and contacts">
+    {% if store.latitude is not none %}
+    <div class="card">
+      <h2>Location</h2>
+      <div class="map small" data-map data-store-lat="{{ store.latitude }}" data-store-lon="{{ store.longitude }}" data-store-status="{{ store.status }}"
+           data-states="{{ static_url('vendor/us-atlas/states-10m.json') }}" data-tiles="{{ settings.tile_url }}" data-attribution="{{ settings.tile_attribution }}"
+           role="img" aria-label="Map showing {{ store.name }}"></div>
+      <p class="muted mb-0">{% if store.geocode_source == 'census' %}Location from the U.S. Census geocoder.{% elif store.geocode_source == 'source' %}Location from the agency's record.{% endif %}</p>
+    </div>
+    {% endif %}
+    {% for office in offices %}{{ office_card(office, 'Who inspects this store' if loop.first else 'Also responsible') }}{% endfor %}
+    {% if nearby %}
+    <div class="card">
+      <h2>Nearby stores</h2>
+      {% for s in nearby %}{{ store_row(s) }}{% endfor %}
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ static_url('vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ static_url('vendor/topojson/topojson-client.min.js') }}"></script>
+<script src="{{ static_url('js/map.js') }}"></script>
+<script src="{{ static_url('js/chart.js') }}"></script>
+{% endblock %}

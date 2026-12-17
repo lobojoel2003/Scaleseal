@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import office_card %}
+{% block title %}Your report about {{ store.name }} · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/stores/{{ store.id }}">{{ store.name }}</a> › Your report</nav>
+<div class="layout-main">
+  <section class="card">
+    <h1>Your report is ready</h1>
+    <p class="lede">Read it over, edit anything, then send it to <strong>{{ letter.to_name }}</strong>.</p>
+    <div class="field"><label for="subject">Subject</label><input id="subject" type="text" value="{{ letter.subject }}" readonly></div>
+    <div class="field"><label for="letter">Report</label><textarea id="letter" class="letter">{{ letter.body }}</textarea></div>
+    <div class="btn-row">
+      {% if letter.mailto %}<a class="btn btn-primary" href="{{ letter.mailto }}">Open in my email app</a>{% endif %}
+      <button class="btn {{ 'btn-ghost' if letter.mailto else 'btn-primary' }}" type="button" data-copy="#letter">Copy the report</button>
+      {% if office.complaint_url %}<a class="btn btn-accent" href="{{ office.complaint_url }}" rel="noopener">Go to the agency's complaint form</a>
+      {% elif office.website %}<a class="btn btn-ghost" href="{{ office.website }}" rel="noopener">Agency website</a>{% endif %}
+    </div>
+    <p class="copy-status" role="status" data-copy-status></p>
+    {% if not letter.mailto and not office.complaint_url %}
+    <p class="muted">We don't have a verified complaint address for this office yet. Copy the report, then use the contact options on the agency's website{% if office.complaint_phone %} or call {{ office.complaint_phone }}{% endif %}. The <a href="https://www.nist.gov/pml/owm" rel="noopener">NIST Office of Weights and Measures</a> also lists state and local offices.</p>
+    {% endif %}
+  </section>
+  <aside>{{ office_card(office, 'Sending to') }}</aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ static_url('js/copy.js') }}"></script>{% endblock %}

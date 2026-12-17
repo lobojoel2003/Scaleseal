@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Request missing records · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<h1>Ask an agency for the records</h1>
+<p class="lede muted">Most inspection results are never published. Any resident can ask for them under their state's public records law. Pick an agency and we'll draft the request, starting where our data ends.</p>
+<div class="layout-main">
+  <form class="card" method="post" action="/records-request">
+    <div class="field">
+      <label for="jurisdiction">Agency</label>
+      <select id="jurisdiction" name="jurisdiction" required>
+        <option value="">Choose an agency</option>
+        {% for j in jurisdictions %}
+        <option value="{{ j.code }}" {% if selected and selected.code == j.code %}selected{% endif %}>{{ j.name }} — {{ j.agency }}</option>
+        {% endfor %}
+      </select>
+      {% if selected %}<p class="hint">{% if selected.last_date %}We have {{ selected.records|num }} records through {{ selected.last_date|date }}; the dates below start after that.{% else %}We have no records from this agency yet, so the dates below cover the last three years.{% endif %}</p>{% endif %}
+    </div>
+    <fieldset>
+      <legend>Which inspections?</legend>
+      {% for t in types %}
+      <label class="choice"><input type="checkbox" name="types" value="{{ t }}" checked> {{ type_labels[t] }}s</label>
+      {% endfor %}
+    </fieldset>
+    <div class="field-row">
+      <div class="field"><label for="start">From</label><input id="start" type="date" name="start" value="{{ start.isoformat() if start else '' }}"></div>
+      <div class="field"><label for="end">To</label><input id="end" type="date" name="end" value="{{ end.isoformat() }}"></div>
+    </div>
+    <fieldset>
+      <legend>Who is asking</legend>
+      <div class="field-row">
+        <div class="field"><label for="name">Name</label><input id="name" type="text" name="name" maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="organization">Organization <span class="hint">(optional)</span></label><input id="organization" type="text" name="organization" maxlength="120" autocomplete="organization"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" maxlength="200" autocomplete="email"></div>
+        <div class="field"><label for="address">Mailing address <span class="hint">(some states require one)</span></label><input id="address" type="text" name="address" maxlength="300" autocomplete="street-address"></div>
+      </div>
+      <p class="hint">Not stored. These details only go into the letter you send.</p>
+    </fieldset>
+    <button class="btn btn-primary" type="submit">Draft my request</button>
+  </form>
+  <aside class="stack">
+    <div class="card">
+      <h2>Where the gaps are</h2>
+      <ul class="list">
+        {% for j in jurisdictions[:14] %}
+        <li><div class="grow"><a href="/records-request?jurisdiction={{ j.code }}">{{ j.name }}</a>
+          <div class="meta">{% if j.last_date %}Data through {{ j.last_date|date }}{% else %}No records yet{% endif %}</div></div></li>
+        {% endfor %}
+      </ul>
+      <p class="mt-1"><a href="/jurisdictions">All agencies →</a></p>
+    </div>
+    <div class="callout">
+      <h3>Got records back?</h3>
+      <p class="mb-0">Send them our way in any format: open an issue on <a href="{{ settings.source_url }}/issues/new?template=records-request-data.yml">GitHub</a>. If you can, use the <a href="/downloads/template.csv">CSV template</a>; <code>scaleseal convert</code> handles most spreadsheets as they come.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

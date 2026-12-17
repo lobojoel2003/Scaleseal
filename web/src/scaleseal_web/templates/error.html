@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Not found' if status_code == 404 else 'Something went wrong' }} · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<section class="card empty">
+  <h1>{{ 'We can’t find that page' if status_code == 404 else 'Something went wrong' }}</h1>
+  {% if detail %}<p>{{ detail }}</p>{% endif %}
+  <p><a class="btn btn-primary" href="/search">Search stores</a> <a class="btn btn-ghost" href="/">Go to the map</a></p>
+</section>
+{% endblock %}

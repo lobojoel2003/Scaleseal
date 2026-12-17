@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import address %}
+{% block title %}Report a problem at {{ store.name }} · {{ settings.site_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/stores/{{ store.id }}">{{ store.name }}</a> › Report a problem</nav>
+<div class="layout-main">
+  <form class="card" method="post" action="/stores/{{ store.id }}/report">
+    <h1>Report a problem at {{ store.name }}</h1>
+    <p class="lede">{{ address(store) }}. Fill in what you can; we turn it into a short report addressed to the office that inspects this store. Nothing you type here is stored by {{ settings.site_name }}: you send the report yourself.</p>
+
+    {% if offices|length > 1 %}
+    <fieldset>
+      <legend>Send it to</legend>
+      {% for o in offices %}
+      <label class="choice"><input type="radio" name="office" value="{{ o.code }}" {% if loop.first %}checked{% endif %}> {{ o.agency }}{% if o.division %}, {{ o.division }}{% endif %}{% if o.level == 'county' %} (handles this county){% endif %}</label>
+      {% endfor %}
+    </fieldset>
+    {% elif offices %}<input type="hidden" name="office" value="{{ offices[0].code }}">{% endif %}
+
+    <fieldset>
+      <legend>What happened?</legend>
+      {% for key, (title, description) in problems.items() %}
+      <label class="choice"><input type="radio" name="problem" value="{{ key }}" {% if loop.first %}checked{% endif %}> {{ title }} <span class="hint">— {{ hints[key] }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <div class="field-row">
+      <div class="field"><label for="visit_date">Date of your visit</label><input id="visit_date" type="date" name="visit_date" max="{{ today }}"></div>
+      <div class="field"><label for="item">Item, pump number or scale <span class="hint">(optional)</span></label><input id="item" type="text" name="item" maxlength="200" placeholder="e.g. 12 oz coffee, pump 4"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="shelf_price">Shelf or advertised price</label><input id="shelf_price" type="text" inputmode="decimal" name="shelf_price" maxlength="20" placeholder="$3.50"></div>
+      <div class="field"><label for="charged_price">Price you were charged</label><input id="charged_price" type="text" inputmode="decimal" name="charged_price" maxlength="20" placeholder="$4.25"></div>
+      <div class="field"><label for="receipt">Did you keep the receipt?</label>
+        <select id="receipt" name="receipt"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+    </div>
+    <div class="field"><label for="details">Anything else the inspector should know <span class="hint">(optional, up to 1,500 characters)</span></label>
+      <textarea id="details" name="details" maxlength="1500"></textarea></div>
+    <div class="field-row">
+      <div class="field"><label for="name">Your name <span class="hint">(optional)</span></label><input id="name" type="text" name="name" maxlength="120" autocomplete="name"></div>
+      <div class="field"><label for="contact">Email or phone for follow-up <span class="hint">(optional)</span></label><input id="contact" type="text" name="contact" maxlength="200" autocomplete="email"></div>
+    </div>
+    <button class="btn btn-primary" type="submit">Write my report</button>
+  </form>
+  <aside class="card">
+    <h2>Tips</h2>
+    <ul>
+      <li>Keep the receipt and take a photo of the shelf tag. Inspectors can do more with both.</li>
+      <li>Ask the cashier to correct the price first; many states require stores to.</li>
+      <li>For a fuel pump, note the pump number and the gallons and price shown.</li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

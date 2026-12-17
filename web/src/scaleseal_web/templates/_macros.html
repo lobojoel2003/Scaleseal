@@ -1,0 +1,60 @@
+{% macro status_chip(status, big=False) -%}
+{%- set meta = status_meta.get(status, status_meta['unknown']) -%}
+<span class="status {{ status }}{% if big %} big{% endif %}" title="{{ meta.description }}"><span class="icon" aria-hidden="true">{{ meta.icon }}</span>{{ meta.label }}</span>
+{%- endmacro %}
+
+{% macro result_chip(result) -%}
+{%- set meta = result_meta.get(result, result_meta['unknown']) -%}
+<span class="status {{ result }}"><span class="icon" aria-hidden="true">{{ meta.icon }}</span>{{ meta.label }}</span>
+{%- endmacro %}
+
+{% macro address(store) -%}
+{{ store.address ~ ', ' if store.address }}{{ store.city ~ ', ' if store.city }}{{ store.state }}{{ ' ' ~ store.zip if store.zip }}
+{%- endmacro %}
+
+{% macro store_row(store) %}
+<div class="store-row">
+  <div>
+    <a class="name" href="/stores/{{ store.id }}">{{ store.name }}</a>
+    <div class="addr">{{ address(store) }}</div>
+  </div>
+  <div>{{ status_chip(store.status) }}</div>
+  <div class="facts tabular">
+    {% if store.recent_price_checks %}Failed {{ store.recent_price_fails }} of last {{ store.recent_price_checks }} price check{{ 's' if store.recent_price_checks != 1 }}{% else %}No price checks on record{% endif %}
+    {% if store.fines_count %} · {{ store.fines_count }} fine{{ 's' if store.fines_count != 1 }}, {{ store.fines_total|money }}{% endif %}
+    {% if store.last_inspection_date %} · last inspected {{ store.last_inspection_date|date }}{% endif %}
+    {% if store.miles is defined and store.miles is not none %} · {{ '%.1f'|format(store.miles) }} mi away{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro failure_item(f) %}
+<li>
+  <span class="dot fail" aria-hidden="true"></span>
+  <div class="grow">
+    <a href="/stores/{{ f.store_id }}">{{ f.name }}</a> <span class="meta">{{ f.city }}, {{ f.state }}</span>
+    <div class="meta tabular">
+      {{ f.inspection_type|type_label }} failed {{ f.inspection_date|date(f.date_precision) }}
+      {%- if f.items_checked and f.overcharges is not none %}: {{ f.overcharges }} of {{ f.items_checked }} items overcharged ({{ f|overcharge_rate|pct }}){% endif %}
+      {%- if f.devices_tested and f.devices_rejected is not none %}: {{ f.devices_rejected }} of {{ f.devices_tested }} devices rejected{% endif %}
+    </div>
+  </div>
+</li>
+{% endmacro %}
+
+{% macro office_card(office, heading='Who inspects this store') %}
+<div class="card office">
+  <h2>{{ heading }}</h2>
+  <p><strong>{{ office.agency }}</strong>{% if office.division %}<br>{{ office.division }}{% endif %}</p>
+  <dl>
+    {% if office.complaint_phone %}<dt>Phone</dt><dd><a href="tel:{{ office.complaint_phone }}">{{ office.complaint_phone }}</a></dd>{% endif %}
+    {% if office.complaint_email %}<dt>Email</dt><dd><a href="mailto:{{ office.complaint_email }}">{{ office.complaint_email }}</a></dd>{% endif %}
+    {% if office.complaint_url %}<dt>Complaint form</dt><dd><a href="{{ office.complaint_url }}" rel="noopener">{{ office.complaint_url }}</a></dd>{% endif %}
+    {% if office.website %}<dt>Website</dt><dd><a href="{{ office.website }}" rel="noopener">{{ office.website }}</a></dd>{% endif %}
+    {% if office.records_law_name %}<dt>Public records law</dt><dd>{{ office.records_law_name }}{% if office.records_law_citation %}, {{ office.records_law_citation }}{% endif %}</dd>{% endif %}
+  </dl>
+  {% if not office.last_verified %}
+  <p class="unverified">This directory entry has not yet been checked against the agency's own site. <a href="{{ settings.source_url }}/blob/main/pipeline/src/scaleseal_pipeline/data/jurisdictions.yaml">Help verify it</a>.</p>
+  {% endif %}
+</div>
+{% endmacro %}
