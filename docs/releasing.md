@@ -46,4 +46,8 @@ The [release workflow](../.github/workflows/release.yml) then:
 4. builds and pushes multi-arch (amd64, arm64) images to GHCR;
 5. publishes the GitHub release with that version's changelog section.
 
+Without a terminal, publish a release from GitHub's web UI instead (Releases →
+Draft a new release → tag `v1.4.0` on `main` → Publish); the workflow runs on
+the `release: published` event and fills in the notes, assets and images.
+
 To re-publish an existing tag, run the workflow manually with the tag as input.

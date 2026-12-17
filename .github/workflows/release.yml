@@ -3,10 +3,14 @@ name: Release
 # Push a tag like v1.2.3 (after `python scripts/version.py bump ...` is merged)
 # and this workflow verifies it, builds the Python distributions and multi-arch
 # Docker images, and publishes the GitHub release with notes from CHANGELOG.md.
+# Publishing a release from the GitHub web UI (which creates the tag) works too:
+# the workflow then fills in the notes, assets and images for that release.
 
 on:
   push:
     tags: ["v*.*.*"]
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
