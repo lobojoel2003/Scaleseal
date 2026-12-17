@@ -22,8 +22,8 @@ jobs:
     name: Lint, types, version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_DEFAULT }}
           cache: pip
@@ -68,8 +68,8 @@ jobs:
     env:
       SCALESEAL_TEST_DATABASE_URL: postgresql://scaleseal:scaleseal@localhost:5432/scaleseal_test
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -82,7 +82,7 @@ jobs:
         run: python -m pytest web/tests --cov=scaleseal_web --cov-report=term-missing:skip-covered --cov-report=xml:coverage-web.xml
       - name: Upload coverage
         if: matrix.python == env.PYTHON_DEFAULT
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage-*.xml
@@ -104,15 +104,15 @@ jobs:
           --health-cmd "pg_isready -U scaleseal -d scaleseal"
           --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
-      - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
       - name: Build metadata
         id: meta
         run: |
           echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
           echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Build pipeline image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: pipeline
@@ -126,7 +126,7 @@ jobs:
             GIT_SHA=${{ github.sha }}
             BUILD_DATE=${{ steps.meta.outputs.created }}
       - name: Build web image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: web
@@ -168,9 +168,9 @@ jobs:
       matrix:
         target: [pipeline, web]
     steps:
-      - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -181,7 +181,7 @@ jobs:
           echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/scaleseal-${{ matrix.target }}" >> "$GITHUB_OUTPUT"
           echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
           echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: meta
         with:
           images: ${{ steps.name.outputs.image }}
@@ -189,7 +189,7 @@ jobs:
             type=edge,branch=main
             type=sha,prefix=sha-
             type=raw,value=edge-build.${{ github.run_number }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           target: ${{ matrix.target }}
